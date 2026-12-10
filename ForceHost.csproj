@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>ForceHost</AssemblyName>
+    <Product>ForceHost</Product>
+    <Version>1.0.0</Version>
+    <BepInExPluginGuid>zeprus.gunfire.forcehost</BepInExPluginGuid>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      https://nuget.bepinex.dev/v3/index.json;
+      https://nuget.samboy.dev/v3/index.json
+    </RestoreAdditionalProjectSources>
+    <RootNamespace>ForceHost</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Variables">
+    <!-- SET BELOW TO GAME BASE DIRECTORY-->
+    <GameDir>E:\SteamLibrary\steamapps\common\Gunfire Reborn</GameDir>
+    <BepInExDir>$(GameDir)\BepInEx</BepInExDir>
+    <GameLibDir>$(BepInExDir)\interop</GameLibDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameLibDir)/Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(GameLibDir)/Il2Cppmscorlib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!--Automatic deploy-->
+  <Target Name="Deploy" AfterTargets="Build;Publish">
+      <Copy
+          SourceFiles="@(MainAssembly)" DestinationFolder="$(BepInExDir)\plugins"
+      />
+  </Target>
+</Project>
